@@ -1,0 +1,20 @@
+<div class="background">
+  <div class="login-container">
+    <h2>Connexion</h2>
+    <form (ngSubmit)="login()">
+      <div class="form-group">
+        <input type="email" [(ngModel)]="email" name="email" required placeholder="Email">
+      </div>
+      <div class="form-group">
+        <input type="password" [(ngModel)]="password" name="password" required placeholder="Mot de passe">
+      </div>
+      <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+      <button type="submit">Se connecter</button>
+
+      <p>Pas encore inscrit ? 
+<button (click)="goToRegister()">Inscription</button>
+</p>
+
+    </form>
+  </div>
+</div>

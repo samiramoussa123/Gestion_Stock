@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion des Utilisateurs</title>
+  
+</head>
+<body>
+  <div class="header-section">
+    <div class="container container-custom">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <h1 class="mb-1"><i class="fas fa-users me-2"></i>Gestion des Utilisateurs</h1>
+          <p class="mb-0">Gérez efficacement vos utilisateurs et leurs informations</p>
+        </div>
+        <div>
+          <button class="btn btn-light btn-primary-custom" (click)="openModalForAdd()">
+            <i class="fas fa-plus me-2"></i>Ajouter Utilisateur
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container container-custom">
+    <!-- Statistiques -->
+    <div class="row mb-4">
+      <div class="col-md-3">
+        <div class="stats-card">
+          <div class="stats-number">24</div>
+          <div class="stats-label">Utilisateurs Totaux</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stats-card">
+          <div class="stats-number">18</div>
+          <div class="stats-label">Utilisateurs Actifs</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stats-card">
+          <div class="stats-number">6</div>
+          <div class="stats-label">Utilisateurs Inactifs</div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stats-card">
+          <div class="stats-number">3</div>
+          <div class="stats-label">Nouveaux ce mois</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barre de recherche et filtres -->
+    <div class="search-container">
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <div class="input-group">
+            <span class="input-group-text"><i class="fas fa-search"></i></span>
+            <input type="text" class="form-control" placeholder="Rechercher un utilisateur...">
+          </div>
+        </div>
+        <div class="col-md-6 mt-2 mt-md-0">
+          <div class="d-flex justify-content-md-end">
+            <div class="btn-group" role="group">
+              <button type="button" class="btn btn-outline-primary active">Tous</button>
+              <button type="button" class="btn btn-outline-primary">Actifs</button>
+              <button type="button" class="btn btn-outline-primary">Inactifs</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tableau des utilisateurs -->
+    <div class="table-container">
+      <div class="table-responsive">
+        <table class="table table-hover mb-0" *ngIf="users.length > 0; else noUsers">
+          <thead class="table-dark">
+            <tr>
+              <th>Utilisateur</th>
+              <th>Email</th>
+              <th>Adresse</th>
+              <th>Téléphone</th>
+              <th>Statut</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let u of users">
+              <td>
+                <div class="user-name-cell">
+                  <div class="user-avatar">{{ u.nom.charAt(0) }}{{ u.prenom.charAt(0) }}</div>
+                  <div>
+                    <div class="fw-bold">{{ u.prenom }} {{ u.nom }}</div>
+                    <small class="text-muted">ID: {{ u.id }}</small>
+                  </div>
+                </div>
+              </td>
+              <td>{{ u.email }}</td>
+              <td>{{ u.adresse }}</td>
+              <td>{{ u.telephone }}</td>
+              <td>
+                <span class="status-badge status-active">Actif</span>
+              </td>
+              <td>
+                <div class="action-buttons">
+                  <button class="btn btn-primary btn-sm me-1" (click)="openModalForEdit(u)" title="Modifier">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button class="btn btn-info btn-sm me-1" (click)="openModalForDetails(u)" title="Détails">
+                    <i class="fas fa-eye"></i>
+                  </button>
+                  <button class="btn btn-danger btn-sm" (click)="deleteUser(u)" title="Supprimer">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <ng-template #noUsers>
+      <div class="no-users-container">
+        <div class="no-users-icon">
+          <i class="fas fa-users-slash"></i>
+        </div>
+        <h4 class="mb-2">Aucun utilisateur trouvé</h4>
+        <p class="text-muted mb-3">Commencez par ajouter votre premier utilisateur</p>
+        <button class="btn btn-primary-custom" (click)="openModalForAdd()">
+          <i class="fas fa-plus me-2"></i>Ajouter un utilisateur
+        </button>
+      </div>
+    </ng-template>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal fade" [ngClass]="{'show d-block': showAddEditModal}" tabindex="-1" (click)="closeModal()">
+    <div class="modal-dialog modal-dialog-centered" (click)="$event.stopPropagation()">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">
+            {{ isEditMode ? (user.id === 0 ? 'Ajouter Utilisateur' : 'Modifier Utilisateur') : 'Détails Utilisateur' }}
+          </h5>
+          <button type="button" class="btn-close btn-close-white" (click)="closeModal()"></button>
+        </div>
+
+        <div class="modal-body" *ngIf="user">
+          <form *ngIf="isEditMode; else detailTemplate">
+            <div class="mb-3">
+              <label class="form-label">Nom</label>
+              <input class="form-control" [(ngModel)]="user.nom" name="nom">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Prénom</label>
+              <input class="form-control" [(ngModel)]="user.prenom" name="prenom">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input class="form-control" [(ngModel)]="user.email" name="email">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Adresse</label>
+              <input class="form-control" [(ngModel)]="user.adresse" name="adresse">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Téléphone</label>
+              <input class="form-control" [(ngModel)]="user.telephone" name="telephone">
+            </div>
+          </form>
+
+          <ng-template #detailTemplate>
+            <div class="user-details">
+              <div class="text-center mb-4">
+                <div class="user-avatar-large mx-auto mb-3">
+                  {{ user.nom.charAt(0) }}{{ user.prenom.charAt(0) }}
+                </div>
+                <h4>{{ user.prenom }} {{ user.nom }}</h4>
+                <p class="text-muted">Utilisateur #{{ user.id }}</p>
+              </div>
+              
+              <div class="detail-item">
+                <div class="detail-label">
+                  <i class="fas fa-envelope me-2"></i>Email
+                </div>
+                <div class="detail-value">{{ user.email }}</div>
+              </div>
+              
+              <div class="detail-item">
+                <div class="detail-label">
+                  <i class="fas fa-map-marker-alt me-2"></i>Adresse
+                </div>
+                <div class="detail-value">{{ user.adresse }}</div>
+              </div>
+              
+              <div class="detail-item">
+                <div class="detail-label">
+                  <i class="fas fa-phone me-2"></i>Téléphone
+                </div>
+                <div class="detail-value">{{ user.telephone }}</div>
+              </div>
+              
+              <div class="detail-item">
+                <div class="detail-label">
+                  <i class="fas fa-calendar me-2"></i>Date d'inscription
+                </div>
+                <div class="detail-value">15 Mars 2023</div>
+              </div>
+            </div>
+          </ng-template>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" (click)="closeModal()">Fermer</button>
+          <button *ngIf="isEditMode" type="button" class="btn btn-primary-custom" (click)="saveUser()">Enregistrer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

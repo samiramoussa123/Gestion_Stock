@@ -1,0 +1,257 @@
+<!-- Page Wrapper -->
+<div id="wrapper" class="modern-admin">
+
+    <!-- Sidebar -->
+    <div class="sidebar modern-sidebar">
+        <!-- Sidebar Header -->
+        <div class="sidebar-header">
+            <div class="sidebar-brand">
+                <div class="brand-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">Espace Admin</span>
+                    <span class="brand-subtitle">Panel de contrôle</span>
+                </div>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Sidebar Menu -->
+        <nav class="sidebar-menu">
+            <div class="menu-section">
+                <div class="menu-section-title">Principal</div>
+                <ul class="menu-list">
+                    <li class="menu-item active">
+                        <a class="menu-link" routerLink="/admin/dashboard">
+                            <div class="menu-icon">
+                                <i class="fas fa-tachometer-alt"></i>
+                            </div>
+                            <span class="menu-text">Dashboard</span>
+                            <span class="menu-badge">New</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-section-title">Gestion</div>
+                <ul class="menu-list">
+                    <li class="menu-item">
+                        <a class="menu-link" routerLink="/admin/utilisateur">
+                            <div class="menu-icon">
+                                <i class="fas fa-users-cog"></i>
+                            </div>
+                            <span class="menu-text">Utilisateurs</span>
+                            <span class="menu-badge">24</span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a class="menu-link" routerLink="/admin/categorie">
+                            <div class="menu-icon">
+                                <i class="fas fa-tags"></i>
+                            </div>
+                            <span class="menu-text">Catégories</span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a class="menu-link" routerLink="/admin/produit">
+                            <div class="menu-icon">
+                                <i class="fas fa-boxes"></i>
+                            </div>
+                            <span class="menu-text">Produits</span>
+                            <span class="menu-badge">156</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-section-title">Autres</div>
+                <ul class="menu-list">
+                    <li class="menu-item">
+                        <a class="menu-link" href="#">
+                            <div class="menu-icon">
+                                <i class="fas fa-cog"></i>
+                            </div>
+                            <span class="menu-text">Paramètres</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">
+                    <img src="assets/admin/abc.jpg" alt="Samira Moussa">
+                </div>
+                <div class="user-details">
+                    <div class="user-name">Samira Moussa</div>
+                    <div class="user-role">Administrateur</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Topbar -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <div class="page-title" id="pageTitle">Dashboard</div>
+            </div>
+            
+            <div class="topbar-right">
+                <!-- Search -->
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Rechercher...">
+                </div>
+
+                <!-- Notifications -->
+                <div class="topbar-item dropdown">
+                    <button class="notification-btn dropdown-toggle" data-toggle="dropdown">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <div class="dropdown-menu notification-dropdown">
+                        <div class="dropdown-header">
+                            <h6>Notifications</h6>
+                            <span class="badge">3 nouvelles</span>
+                        </div>
+                        <div class="notification-list">
+                            <div class="notification-item unread">
+                                <div class="notification-icon">
+                                    <i class="fas fa-user-plus"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <div class="notification-title">Nouvel utilisateur</div>
+                                    <div class="notification-text">Un nouvel utilisateur s'est inscrit</div>
+                                    <div class="notification-time">Il y a 2 min</div>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <div class="notification-icon">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <div class="notification-title">Nouvelle commande</div>
+                                    <div class="notification-text">Une nouvelle commande a été passée</div>
+                                    <div class="notification-time">Il y a 1h</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dropdown-footer">
+                            <a href="#">Voir toutes les notifications</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Messages -->
+                <div class="topbar-item dropdown">
+                    <button class="message-btn dropdown-toggle" data-toggle="dropdown">
+                        <i class="fas fa-envelope"></i>
+                        <span class="message-badge">7</span>
+                    </button>
+                    <div class="dropdown-menu message-dropdown">
+                        <div class="dropdown-header">
+                            <h6>Messages</h6>
+                            <span class="badge">7 non lus</span>
+                        </div>
+                        <div class="message-list">
+                            <div class="message-item unread">
+                                <div class="message-avatar">
+                                    <img src="assets/img/user1.jpg" alt="User">
+                                </div>
+                                <div class="message-content">
+                                    <div class="message-sender">John Doe</div>
+                                    <div class="message-preview">Bonjour, j'ai une question concernant...</div>
+                                    <div class="message-time">10:24 AM</div>
+                                </div>
+                            </div>
+                            <div class="message-item">
+                                <div class="message-avatar">
+                                    <img src="assets/img/user2.jpg" alt="User">
+                                </div>
+                                <div class="message-content">
+                                    <div class="message-sender">Jane Smith</div>
+                                    <div class="message-preview">Merci pour votre réponse rapide</div>
+                                    <div class="message-time">Hier</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dropdown-footer">
+                            <a href="#">Voir tous les messages</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- User Menu -->
+                <div class="topbar-item dropdown">
+                    <button class="user-btn dropdown-toggle" data-toggle="dropdown">
+                        <div class="user-avatar-sm">
+                            <img src="assets/admin/abc.jpg" alt="Samira Moussa">
+                        </div>
+                        <span class="user-name">Samira Moussa</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="dropdown-menu user-dropdown">
+                        <a class="dropdown-item" href="#">
+                            <i class="fas fa-user"></i>
+                            Mon profil
+                        </a>
+                        <a class="dropdown-item" href="#">
+                            <i class="fas fa-cog"></i>
+                            Paramètres
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item logout-btn" href="#" data-toggle="modal" data-target="#logoutModal">
+                            <i class="fas fa-sign-out-alt"></i>
+                            Déconnexion
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Content -->
+        <main class="page-content">
+            <router-outlet> </router-outlet>
+        </main>
+    </div>
+</div>
+
+<!-- Logout Modal -->
+<div class="modal fade modern-modal" id="logoutModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-icon warning">
+                    <i class="fas fa-sign-out-alt"></i>
+                </div>
+                <div class="modal-title-content">
+                    <h5 class="modal-title">Déconnexion</h5>
+                    <p class="modal-subtitle">Êtes-vous sûr de vouloir vous déconnecter ?</p>
+                </div>
+                <button type="button" class="btn-close" data-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Vous serez redirigé vers la page de connexion.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary-custom" data-dismiss="modal">
+                    <i class="fas fa-times"></i>
+                    Annuler
+                </button>
+                <button type="button" class="btn btn-danger-custom">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Se déconnecter
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

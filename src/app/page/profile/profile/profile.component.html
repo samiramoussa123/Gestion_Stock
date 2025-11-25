@@ -1,0 +1,47 @@
+<div class="profile-container" *ngIf="user">
+  <!-- Header -->
+  <div class="profile-header">
+    <div class="avatar">
+      {{ user.name?.charAt(0) || 'U' }}
+    </div>
+    <div class="user-info">
+      <h2>{{ user.name || 'Utilisateur' }}</h2>
+      <p>{{ user.email }}</p>
+    </div>
+    <div class="actions">
+      <button class="btn-edit" (click)="editProfile()">
+        <i class="fas fa-edit"></i>
+        Modifier
+      </button>
+      <button class="btn-logout" (click)="logout()">
+        <i class="fas fa-sign-out-alt"></i>
+        Déconnexion
+      </button>
+    </div>
+  </div>
+
+  <!-- Contenu -->
+  <div class="profile-content">
+    <!-- Informations -->
+    <div class="card">
+      <h3><i class="fas fa-info-circle"></i> Informations</h3>
+      <div class="info-item">
+        <strong>Nom :</strong> {{ user.name }}
+      </div>
+      <div class="info-item">
+        <strong>Email :</strong> {{ user.email }}
+      </div>
+      <div class="info-item">
+        <strong>Téléphone :</strong> {{ user.phone || 'Non renseigné' }}
+      </div>
+    </div>
+
+    <!-- Graphique -->
+    <div class="card chart-card">
+      <h3><i class="fas fa-chart-line"></i> Activité</h3>
+      <div class="chart-container">
+        <canvas #myChart></canvas>
+      </div>
+    </div>
+  </div>
+</div>

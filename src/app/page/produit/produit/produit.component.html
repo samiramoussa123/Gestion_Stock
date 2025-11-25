@@ -1,0 +1,222 @@
+<div class="products-container">
+  <!-- Header Section -->
+  <div class="products-header">
+    <div class="header-content">
+      <h1>
+        <i class="fas fa-boxes"></i>
+        Gestion des Produits
+      </h1>
+      <p>Gérez votre catalogue de produits</p>
+    </div>
+    <button class="btn btn-primary-custom" (click)="openModalForAdd()">
+      <i class="fas fa-plus-circle"></i>
+      Nouveau Produit
+    </button>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon primary">
+        <i class="fas fa-box"></i>
+      </div>
+      <div class="stat-content">
+        <div class="stat-number">{{ products.length }}</div>
+        <div class="stat-label">Produits total</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon success">
+        <i class="fas fa-check-circle"></i>
+      </div>
+      <div class="stat-content">
+        <div class="stat-number">{{ products.length }}</div>
+        <div class="stat-label">Produits actifs</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon warning">
+        <i class="fas fa-tags"></i>
+      </div>
+      <div class="stat-content">
+        <div class="stat-number">{{ categories.length }}</div>
+        <div class="stat-label">Catégories</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table Container -->
+  <div class="table-container">
+    <div class="table-responsive">
+      <table class="table table-modern">
+        <thead>
+          <tr>
+            <th class="product-name">Produit</th>
+            <th class="product-description">Description</th>
+            <th class="product-price">Prix</th>
+            <th class="product-category">Catégorie</th>
+            <th class="product-actions">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let product of products" class="table-row">
+            <td class="name-cell">
+              <div class="product-info">
+                <div class="product-name">{{ product.nom }}</div>
+                <div class="product-sku">REF: {{ product.id }}</div>
+              </div>
+            </td>
+            <td class="description-cell">
+              <div class="product-description">
+                {{ product.description && product.description.length > 50 ? (product.description | slice:0:50) + '...' : product.description }}
+              </div>
+            </td>
+            <td class="price-cell">
+              <div class="price-tag">{{ product.prix }} €</div>
+            </td>
+            <td class="category-cell">
+              <span class="category-badge">{{ product.categorie?.nom }}</span>
+            </td>
+            <td class="actions-cell">
+              <div class="action-buttons">
+                <button class="btn btn-info" (click)="openModalForDetails(product)" title="Détails">
+                  <i class="fas fa-eye"></i>
+                </button>
+                <button class="btn btn-edit" (click)="openModalForEdit(product)" title="Modifier">
+                  <i class="fas fa-edit"></i>
+                </button>
+                <button class="btn btn-delete" (click)="deleteProduct(product)" title="Supprimer">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="products.length === 0" class="empty-state">
+      <div class="empty-icon">
+        <i class="fas fa-box-open"></i>
+      </div>
+      <h3>Aucun produit trouvé</h3>
+      <p>Commencez par ajouter votre premier produit</p>
+      <button class="btn btn-primary-custom" (click)="openModalForAdd()">
+        <i class="fas fa-plus-circle"></i>
+        Ajouter un produit
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Produit -->
+<div class="modal-backdrop" [class.show]="showAddEditModal" (click)="closeModal()"></div>
+<div class="modal modern-modal" [class.show]="showAddEditModal" *ngIf="showAddEditModal">
+  <div class="modal-dialog">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <div class="modal-icon">
+          <i class="fas" [class.fa-plus]="!isEditMode && !product.id" 
+                       [class.fa-edit]="isEditMode && product.id"
+                       [class.fa-eye]="!isEditMode"></i>
+        </div>
+        <div class="modal-title-content">
+          <h5 class="modal-title">
+            {{ !isEditMode ? 'Détails Produit' : (product.id ? 'Modifier Produit' : 'Nouveau Produit') }}
+          </h5>
+          <p class="modal-subtitle">
+            {{ !isEditMode ? 'Informations du produit' : (product.id ? 'Modifiez les informations' : 'Ajoutez un nouveau produit') }}
+          </p>
+        </div>
+        <button type="button" class="btn-close" (click)="closeModal()"></button>
+      </div>
+
+      <div class="modal-body" *ngIf="product">
+        <form *ngIf="isEditMode; else detailTemplate" class="modal-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Nom du produit *</label>
+              <input type="text" class="form-control modern-input" 
+                     [(ngModel)]="product.nom" 
+                     name="nom"
+                     placeholder="Ex: iPhone 14 Pro"
+                     required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <textarea class="form-control modern-input" 
+                      [(ngModel)]="product.description" 
+                      name="description"
+                      rows="3"
+                      placeholder="Description détaillée du produit..."></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Prix *</label>
+              <div class="input-with-icon">
+                <i class="fas fa-euro-sign"></i>
+                <input type="text" class="form-control modern-input" 
+                       [(ngModel)]="product.prix" 
+                       name="prix"
+                       placeholder="0.00"
+                       required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Catégorie *</label>
+              <select class="form-control modern-input" 
+                      [(ngModel)]="product.categorie" 
+                      name="categorie"
+                      required>
+                <option value="">Sélectionnez une catégorie</option>
+                <option *ngFor="let cat of categories" [ngValue]="cat">
+                  {{ cat.nom }}
+                </option>
+              </select>
+            </div>
+          </div>
+        </form>
+
+        <ng-template #detailTemplate>
+          <div class="product-details">
+            <div class="detail-section">
+              <h6>Informations générales</h6>
+              <div class="detail-item">
+                <span class="detail-label">Nom:</span>
+                <span class="detail-value">{{ product.nom }}</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Description:</span>
+                <span class="detail-value">{{ product.description }}</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Prix:</span>
+                <span class="detail-value price">{{ product.prix }} €</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-label">Catégorie:</span>
+                <span class="detail-value category">{{ product.categorie?.nom }}</span>
+              </div>
+            </div>
+          </div>
+        </ng-template>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary-custom" (click)="closeModal()">
+          <i class="fas fa-times"></i>
+          Fermer
+        </button>
+        <button *ngIf="isEditMode" type="button" class="btn btn-primary-custom" (click)="saveProduct()">
+          <i class="fas fa-save"></i>
+          {{ product.id ? 'Mettre à jour' : 'Créer le produit' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
